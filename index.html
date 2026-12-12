@@ -5621,9 +5621,20 @@ const featured = shuffled.slice(0, 12);
       const watchedRecord = state.watched.find(w => Number(w.id) === numId);
       const userReviews = state.reviews[numId] || [];
 
-      const relatedList = getCatalog()
-        .filter(x => Number(x.id) !== numId && (x.type === item.type || (Array.isArray(x.genres) && x.genres.some(g => genres.includes(g)))))
-        .slice(0, 4);
+      
+const relatedList = getCatalog()
+  .filter(x =>
+    Number(x.id) !== numId &&
+    Array.isArray(x.genres) &&
+    x.genres.some(g => genres.includes(g))
+  )
+  .map(x => ({
+    ...x,
+    matchCount: x.genres.filter(g => genres.includes(g)).length
+  }))
+  .sort((a, b) => b.matchCount - a.matchCount)
+  .slice(0, 4);
+
 
       const trailerAction = `window.open('https://www.youtube.com/results?search_query=${encodeURIComponent(item.title + ' 預告')}', '_blank')`;
       const rawCreatorNote = typeof item.creatorNote === 'string' ? item.creatorNote.trim() : '';
