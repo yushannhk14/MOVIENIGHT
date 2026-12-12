@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CINEMA & SERIES ARCHIVE — 私人策展電影文化刊物</title>
-  <meta name="description" content="結合當代電影文化刊物美學與 35mm 獨立放映精神的電影與劇集篩選、隨機推薦與私人收藏網站。" />
+  <title>MOVIE NIGHT — 電影與影集片單</title>
+  <meta name="description" content="MOVIE NIGHT｜電影與影集片庫、隨機推薦與私人收藏。" />
 
   <!-- Google Fonts: Cormorant Garamond, Noto Serif TC, Inter, Noto Sans TC, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -242,6 +242,37 @@
     .reel-countdown-pulse {
       animation: subtlePulse 0.42s ease-in-out infinite;
     }
+    /* ==================== Phase 01：創作者觀影心得專欄 ==================== */
+    .creator-note-column {
+      position: relative;
+      background: linear-gradient(180deg, rgba(18, 28, 46, 0.72) 0%, rgba(11, 17, 30, 0.92) 100%);
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .creator-note-text {
+      white-space: pre-line; /* 保留原始換行與段落 */
+      word-break: break-word;
+    }
+
+    .creator-note-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5; /* 預設顯示前 5 行 */
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+    .creator-note-fade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3rem;
+      background: linear-gradient(to bottom, rgba(11, 17, 30, 0), rgba(11, 17, 30, 0.96));
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
 
     /* 防劇透遮罩 */
     .spoiler-blur {
@@ -376,7 +407,7 @@
             <!-- 左側刊物標題與品牌留白位 -->
             <div class="lg:col-span-7 space-y-6">
               <div class="font-mono text-xs tracking-[0.22em] text-editorial-accent uppercase">
-                EDITORIAL CINEMA & SERIES JOURNAL
+                MOVIE NIGHT · FILM & SERIES ARCHIVE
               </div>
 
               <div class="space-y-4">
@@ -384,7 +415,7 @@
                   <span class="js-brand-name brand-slot-title">Movie Night</span>
                 </h1>
                 <p class="font-serif text-lg sm:text-2xl text-editorial-text/90 font-normal leading-relaxed">
-                  <span class="js-brand-slogan brand-slot-slogan">⋆⭒˚｡⋆☾⋆⭒˚｡⋆⋆⭒˚｡⋆☾⋆⭒˚｡⋆⭒˚｡⋆ </span>
+                  <span class="js-brand-slogan brand-slot-slogan">⋆⭒˚｡⋆☾⋆⭒˚｡⋆⋆⭒˚｡⋆☾⋆⭒˚｡⋆⭒ </span>
                 </p>
                 <p class="text-xs sm:text-sm text-editorial-muted leading-relaxed">
                   <span class="js-brand-positioning brand-slot-positioning">來看看我的片單吧！</span>
@@ -708,6 +739,37 @@
       </div>
 
       <div id="collectionTabContent"></div>
+
+      <section class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <article class="bg-editorial-secondary rounded-lg p-6 sm:p-7">
+          <div class="font-mono text-[11px] text-editorial-accent tracking-[0.2em] uppercase mb-1">SHARE A PLAYLIST</div>
+          <h2 class="font-serif text-2xl font-semibold text-editorial-text mb-2">把喜歡的片單分享出去</h2>
+          <p class="text-sm text-editorial-muted leading-relaxed mb-5">直接把片單內容放進分享連結，不需要登入或雲端資料庫。朋友打開連結就能看到你分享的作品。</p>
+          <label class="block text-xs text-editorial-muted mb-2" for="playlistShareTitle">片單名稱</label>
+          <input id="playlistShareTitle" type="text" maxlength="40" placeholder="例如：最近最喜歡的 5 部電影" class="editorial-input w-full mb-4" />
+          <button type="button" onclick="shareFavoritePlaylist()" class="px-5 py-2.5 rounded-md bg-editorial-accent hover:bg-editorial-accentHover text-editorial-text text-sm font-medium inline-flex items-center gap-2">
+            <i class="fa-solid fa-share-nodes"></i>產生片單分享連結
+          </button>
+          <p class="text-[11px] text-editorial-subtle mt-3">分享連結會包含作品 ID 與片單名稱；請避免放入私人資訊。</p>
+        </article>
+
+        <article class="bg-editorial-secondary rounded-lg p-6 sm:p-7">
+          <div class="font-mono text-[11px] text-editorial-accent tracking-[0.2em] uppercase mb-1">RECOMMEND TO MOVIE NIGHT</div>
+          <h2 class="font-serif text-2xl font-semibold text-editorial-text mb-2">推薦你喜歡的作品給我</h2>
+          <p class="text-sm text-editorial-muted leading-relaxed mb-5">寫下作品名稱和推薦理由，再透過分享功能傳給網站編輯。這個版本不會把推薦內容自動上傳到伺服器。</p>
+          <form onsubmit="shareCommunityRecommendation(event)" class="space-y-3">
+            <input id="communityRecTitle" required type="text" maxlength="100" placeholder="作品名稱／中英文皆可" class="editorial-input w-full" />
+            <select id="communityRecType" class="editorial-input w-full"><option value="電影">電影</option><option value="劇集">劇集</option><option value="其他">其他</option></select>
+            <input id="communityRecNickname" type="text" maxlength="30" placeholder="你的暱稱（選填）" class="editorial-input w-full" />
+            <textarea id="communityRecReason" required rows="3" maxlength="800" placeholder="為什麼想推薦這部作品？" class="editorial-input w-full"></textarea>
+            <button type="submit" class="px-5 py-2.5 rounded-md bg-editorial-accent hover:bg-editorial-accentHover text-editorial-text text-sm font-medium inline-flex items-center gap-2"><i class="fa-regular fa-paper-plane"></i>分享推薦內容</button>
+          </form>
+        </article>
+      </section>
+    </section>
+
+    <section id="view-shared-list" class="page-view hidden max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
+      <div id="sharedPlaylistContent"></div>
     </section>
 
   </main>
@@ -731,7 +793,7 @@
   </footer>
 
   <!-- ==================== 手機版底部快捷導覽列（4 個主分頁，無管理入口） ==================== -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-editorial-bg/95 backdrop-blur-md hairline-t grid grid-cols-4 h-16" aria-label="手機快捷導覽">
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-editorial-bg/95 backdrop-blur-md hairline-t grid grid-cols-6 h-16" aria-label="手機快捷導覽">
     <a href="#home" data-mnav="home" class="mnav-link flex flex-col items-center justify-center gap-1 text-[10px] text-editorial-muted">
       <i class="fa-solid fa-house text-sm"></i><span>首頁</span>
     </a>
@@ -4681,6 +4743,7 @@
         overview: findCol(['(overview)', '劇情簡介', '簡介', 'overview'], 11),
         posterUrl: findCol(['(posterurl', '海報', '圖片', 'poster'], 12),
         moods: findCol(['(moods', '心情', 'moods'], 13),
+        creatorNote: findCol(['心得', '(creatornote)', 'creatornote', '觀影心得'], -1),
         published: findCol(['published', '上架', '公開'], -1)
       };
 
@@ -4691,6 +4754,11 @@
       for (let i = headerRowIdx + 1; i < rows.length; i++) {
         const r = rows[i];
         if (!r || !r.length) continue;
+
+        // 保留原始文字、標點與段落；空白維持空白，不改寫、不覆蓋 curatorNote
+        const rawCreatorNote = (col.creatorNote !== -1 && r[col.creatorNote] !== undefined && r[col.creatorNote] !== null)
+          ? String(r[col.creatorNote]).replace(/\r\n/g, '\n').trim()
+          : '';
 
         const title = String(r[col.title] ?? '').trim();
         if (!title) continue;
@@ -4751,6 +4819,9 @@
           curatorNote: String(r[col.curatorNote] ?? '').trim(),
           overview: String(r[col.overview] ?? '').trim(),
           moods,
+          curatorNote: String(r[col.curatorNote] ?? '').trim(),
+          creatorNote: rawCreatorNote,
+          overview: String(r[col.overview] ?? '').trim(),
           published
         });
       }
@@ -4948,6 +5019,10 @@
         stopHeroCarouselAutoplay();
         document.getElementById('view-collection').classList.remove('hidden');
         renderCollectionPage();
+      } else if (route === 'shared-list' && param) {
+        stopHeroCarouselAutoplay();
+        document.getElementById('view-shared-list').classList.remove('hidden');
+        renderSharedPlaylist(param);
       } else {
         document.getElementById('view-home').classList.remove('hidden');
         renderHomePage();
@@ -5114,7 +5189,14 @@
 
       // 橫向 35mm 膠捲精選（混搭電影與劇集）
       const reel = document.getElementById('homeFeaturedReel');
-      const featured = catalog.slice(0, 12);
+    const shuffled = [...catalog];
+
+for (let i = shuffled.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+}
+
+const featured = shuffled.slice(0, 12);
       if (reel) {
         reel.innerHTML = featured.map(item => {
           const fallbackBlock = `
@@ -5512,6 +5594,36 @@
         .slice(0, 4);
 
       const trailerAction = `window.open('https://www.youtube.com/results?search_query=${encodeURIComponent(item.title + ' 預告')}', '_blank')`;
+      const rawCreatorNote = typeof item.creatorNote === 'string' ? item.creatorNote.trim() : '';
+      const creatorNoteSectionHtml = `
+        <section class="max-w-6xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14">
+          <article class="creator-note-column px-6 py-8 sm:px-10 sm:py-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 hairline-b">
+              <div>
+                <div class="font-mono text-[11px] tracking-[0.26em] text-editorial-accent uppercase mb-1.5">CREATOR'S NOTE</div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-editorial-text tracking-wide">我的心得</h2>
+              </div>
+              <div class="font-mono text-[11px] text-editorial-muted flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-editorial-card text-editorial-accent">${getTypeLabel(item.type)}</span>
+                <span class="text-editorial-text/90">《${escapeHtml(item.title)}》</span>
+              </div>
+            </div>
+
+            <div class="relative mt-6">
+              <div id="creatorNoteBody" class="creator-note-text creator-note-clamped font-serif text-base sm:text-[17px] text-editorial-text/90 leading-[1.95] tracking-wide">${rawCreatorNote ? escapeHtml(rawCreatorNote) : '待更新!'}</div>
+              <div id="creatorNoteFade" class="creator-note-fade hidden"></div>
+            </div>
+
+            <div id="creatorNoteToggleWrap" class="hidden mt-5 pt-4 hairline-t flex justify-end">
+              <button type="button" id="creatorNoteToggleBtn" onclick="toggleCreatorNote()" aria-expanded="false"
+                class="inline-flex items-center gap-2 font-mono text-xs tracking-widest text-editorial-accent hover:text-editorial-accentHover">
+                <span id="creatorNoteToggleLabel">看更多</span>
+                <i id="creatorNoteToggleIcon" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+              </button>
+            </div>
+          </article>
+        </section>
+      `;
 
       container.innerHTML = `
         <div class="bg-editorial-secondary hairline-b">
@@ -5588,8 +5700,10 @@
           </div>
         </div>
 
-        <div class="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-7">
+        ${creatorNoteSectionHtml}
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-7 min-w-0">
             <div class="font-mono text-[11px] text-editorial-accent tracking-[0.2em] uppercase mb-1.5">VIEWING NOTES</div>
             <h2 class="font-serif text-2xl font-semibold text-editorial-text mb-6">個人觀影筆記與評分</h2>
 
@@ -5637,7 +5751,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-5">
+          <div class="lg:col-span-5 min-w-0">
             <div class="font-mono text-[11px] text-editorial-accent tracking-[0.2em] uppercase mb-1.5">RELATED WORKS</div>
             <h2 class="font-serif text-2xl font-semibold text-editorial-text mb-6">延伸閱讀推薦</h2>
             <div class="grid grid-cols-2 gap-4">
@@ -5646,6 +5760,60 @@
           </div>
         </div>
       `;
+
+      if (rawCreatorNote) {
+        requestAnimationFrame(() => initCreatorNoteToggle());
+      }
+    }
+    function initCreatorNoteToggle() {
+      const bodyEl = document.getElementById('creatorNoteBody');
+      const wrapEl = document.getElementById('creatorNoteToggleWrap');
+      const fadeEl = document.getElementById('creatorNoteFade');
+      const btnEl = document.getElementById('creatorNoteToggleBtn');
+      const labelEl = document.getElementById('creatorNoteToggleLabel');
+      const iconEl = document.getElementById('creatorNoteToggleIcon');
+      if (!bodyEl || !wrapEl) return;
+
+      // 先恢復收合狀態以準確量測是否超過 5 行
+      bodyEl.classList.add('creator-note-clamped');
+      const isOverflowing = bodyEl.scrollHeight > bodyEl.clientHeight + 2;
+
+      if (isOverflowing) {
+        wrapEl.classList.remove('hidden');
+        if (fadeEl) fadeEl.classList.remove('hidden');
+        if (btnEl) btnEl.setAttribute('aria-expanded', 'false');
+        if (labelEl) labelEl.textContent = '看更多';
+        if (iconEl) iconEl.style.transform = 'rotate(0deg)';
+      } else {
+        // 短心得不顯示按鈕與漸層遮罩
+        bodyEl.classList.remove('creator-note-clamped');
+        wrapEl.classList.add('hidden');
+        if (fadeEl) fadeEl.classList.add('hidden');
+      }
+    }
+
+    function toggleCreatorNote() {
+      const bodyEl = document.getElementById('creatorNoteBody');
+      const fadeEl = document.getElementById('creatorNoteFade');
+      const btnEl = document.getElementById('creatorNoteToggleBtn');
+      const labelEl = document.getElementById('creatorNoteToggleLabel');
+      const iconEl = document.getElementById('creatorNoteToggleIcon');
+      if (!bodyEl || !btnEl) return;
+
+      const isCurrentlyClamped = bodyEl.classList.contains('creator-note-clamped');
+      if (isCurrentlyClamped) {
+        bodyEl.classList.remove('creator-note-clamped');
+        if (fadeEl) fadeEl.classList.add('hidden');
+        btnEl.setAttribute('aria-expanded', 'true');
+        if (labelEl) labelEl.textContent = '收合';
+        if (iconEl) iconEl.style.transform = 'rotate(180deg)';
+      } else {
+        bodyEl.classList.add('creator-note-clamped');
+        if (fadeEl) fadeEl.classList.remove('hidden');
+        btnEl.setAttribute('aria-expanded', 'false');
+        if (labelEl) labelEl.textContent = '看更多';
+        if (iconEl) iconEl.style.transform = 'rotate(0deg)';
+      }
     }
 
     function setReviewStars(n) {
@@ -5830,16 +5998,68 @@
       navigateTo(`#detail/${picked.id}`);
     }
 
-    function shareCollectionList() {
-      const favItems = state.favorites.map(id => getItemById(id)).filter(Boolean);
-      if (!favItems.length) {
-        showToast('請先收藏至少一部作品再分享片單');
+    function encodePlaylistPayload(payload) {
+      const bytes = new TextEncoder().encode(JSON.stringify(payload));
+      let binary = '';
+      bytes.forEach(byte => binary += String.fromCharCode(byte));
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+    }
+
+    function decodePlaylistPayload(encoded) {
+      try {
+        const base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+        const padded = base64 + '='.repeat((4 - base64.length % 4) % 4);
+        const binary = atob(padded);
+        const bytes = Uint8Array.from(binary, ch => ch.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch (error) { return null; }
+    }
+
+    async function shareFavoritePlaylist() {
+      const items = state.favorites.map(id => getItemById(id)).filter(Boolean);
+      if (!items.length) { showToast('先到作品頁收藏幾部作品，再建立分享片單'); return; }
+      const titleInput = document.getElementById('playlistShareTitle');
+      const title = (titleInput?.value || '').trim() || '我的 MOVIE NIGHT 片單';
+      const payload = { version: 1, title, ids: items.map(item => Number(item.id)) };
+      const url = `${window.location.origin}${window.location.pathname}#shared-list/${encodePlaylistPayload(payload)}`;
+      const message = `【${title}】\n我在 MOVIE NIGHT 整理了一份片單，歡迎看看：\n${url}`;
+      if (navigator.share) {
+        try { await navigator.share({ title, text: `我在 MOVIE NIGHT 整理了一份片單：${title}`, url }); }
+        catch (error) { if (error.name !== 'AbortError') copyTextToClipboard(message, '片單分享文字已複製'); }
+      } else {
+        copyTextToClipboard(message, '片單分享文字與連結已複製');
+      }
+    }
+
+    function renderSharedPlaylist(encoded) {
+      const target = document.getElementById('sharedPlaylistContent');
+      const payload = decodePlaylistPayload(encoded);
+      if (!payload || !Array.isArray(payload.ids)) {
+        target.innerHTML = '<div class="text-center py-20"><h1 class="font-serif text-3xl mb-3">無法讀取這份片單</h1><p class="text-editorial-muted mb-6">分享連結可能不完整，請向分享者重新索取。</p><a href="#explore" class="text-editorial-accent">前往片庫</a></div>';
         return;
       }
-      const brand = getActiveBrand();
-      const header = brand.name ? `【${brand.name}】` : '';
-      const text = `私人收藏片單 ${header}\n` + favItems.map((m, i) => `${i + 1}. 《${m.title}》[${getTypeLabel(m.type)}·${m.language}] (${m.year}) ★${m.rating}`).join('\n');
-      copyTextToClipboard(text, '已複製你的私人收藏片單！');
+      const items = payload.ids.map(id => getItemById(id)).filter(Boolean);
+      target.innerHTML = `<div class="mb-10"><div class="font-mono text-xs tracking-[0.2em] text-editorial-accent mb-2">SHARED PLAYLIST · MOVIE NIGHT</div><h1 class="font-serif text-3xl sm:text-4xl text-editorial-text mb-3">${escapeHtml(payload.title || '分享片單')}</h1><p class="text-sm text-editorial-muted">共 ${items.length} 部作品 · 由朋友分享</p></div>${items.length ? `<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">${items.map(renderWorkCard).join('')}</div>` : '<p class="bg-editorial-secondary rounded-lg p-8 text-center text-editorial-muted">這份片單中的作品目前無法在此網站片庫中找到。</p>'}<div class="mt-10"><a href="#explore" class="inline-flex px-5 py-2.5 rounded-md bg-editorial-accent text-editorial-text text-sm">探索 MOVIE NIGHT 片庫</a></div>`;
+    }
+
+    async function shareCommunityRecommendation(event) {
+      event.preventDefault();
+      const title = document.getElementById('communityRecTitle').value.trim();
+      const type = document.getElementById('communityRecType').value;
+      const nickname = document.getElementById('communityRecNickname').value.trim() || 'MOVIE NIGHT 訪客';
+      const reason = document.getElementById('communityRecReason').value.trim();
+      if (!title || !reason) return;
+      const message = `【MOVIE NIGHT 作品推薦】\n作品：${title}（${type}）\n推薦者：${nickname}\n推薦理由：${reason}\n\n希望 MOVIE NIGHT 可以收錄這部作品！`;
+      if (navigator.share) {
+        try { await navigator.share({ title: `推薦作品：${title}`, text: message }); }
+        catch (error) { if (error.name !== 'AbortError') copyTextToClipboard(message, '推薦內容已複製，請傳送給 MOVIE NIGHT 編輯'); }
+      } else {
+        copyTextToClipboard(message, '推薦內容已複製，請傳送給 MOVIE NIGHT 編輯');
+      }
+    }
+
+    function shareCollectionList() {
+      shareFavoritePlaylist();
     }
 
     // =========================================================================
@@ -6157,6 +6377,19 @@
 
       window.addEventListener('hashchange', handleRouteChange);
 
+      let resizeNoteTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeNoteTimer);
+        resizeNoteTimer = setTimeout(() => {
+          const btnEl = document.getElementById('creatorNoteToggleBtn');
+          if (btnEl && btnEl.getAttribute('aria-expanded') !== 'true') {
+            initCreatorNoteToggle();
+          }
+        }, 180);
+      });
+
+
+
       // 先以既有／內建片單秒開渲染，再自動背景同步同目錄最新 Excel
       updateNavBadges();
       handleRouteChange();
@@ -6168,5 +6401,8 @@
       }
     });
   </script>
+
+
+
 </body>
 </html>
