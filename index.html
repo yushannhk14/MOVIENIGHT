@@ -5221,7 +5221,14 @@
 
       // 橫向 35mm 膠捲精選（混搭電影與劇集）
       const reel = document.getElementById('homeFeaturedReel');
-      const featured = catalog.slice(0, 12);
+      const shuffled = [...catalog];
+
+for (let i = shuffled.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+}
+
+const featured = shuffled.slice(0, 12);
       if (reel) {
         reel.innerHTML = featured.map(item => {
           const fallbackBlock = `
